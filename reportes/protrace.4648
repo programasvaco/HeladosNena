@@ -1,0 +1,47 @@
+//=====================================================
+PROGRESS stack trace as of Wed Dec 05 14:48:32 2012
+//=====================================================
+Exception code: C0000005 ACCESS_VIOLATION
+Fault address:  00473818 01:00072818 C:\dlc91d\bin\prorb32.exe
+
+Registers:
+EAX:027605D0
+EBX:02760488
+ECX:392E393E
+EDX:0241A66C
+ESI:0000000E
+EDI:3E2C3E2D
+CS:EIP:0023:00473818
+SS:ESP:002B:0018F21C  EBP:0018F23C
+DS:002B  ES:002B  FS:0053  GS:002B
+Flags:00210206
+
+Call Stack:
+Address   Frame
+00473818  0018F23C  0001:00072818 C:\dlc91d\bin\prorb32.exe
+00470459  0018F248  0001:0006F459 C:\dlc91d\bin\prorb32.exe
+0047042A  0018F490  0001:0006F42A C:\dlc91d\bin\prorb32.exe
+0046A974  0018F4B0  0001:00069974 C:\dlc91d\bin\prorb32.exe
+0046A78A  0018F4CC  0001:0006978A C:\dlc91d\bin\prorb32.exe
+
+//=====================================================
+PROGRESS stack trace as of Wed Dec 05 14:48:33 2012
+//=====================================================
+Exception code: C0000005 ACCESS_VIOLATION
+Fault address:  00473818 01:00072818 C:\dlc91d\bin\prorb32.exe
+
+Registers:
+EAX:027605D0
+EBX:02760488
+ECX:392E393E
+EDX:0241A66C
+ESI:0000000E
+EDI:3E2C3E2D
+CS:EIP:0023:00469D4D
+SS:ESP:002B:0018F4D4  EBP:00000000
+DS:002B  ES:002B  FS:0053  GS:002B
+Flags:00210206
+
+Call Stack:
+Address   Frame
+

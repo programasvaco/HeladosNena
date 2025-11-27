@@ -1,0 +1,2187 @@
+UPDATE DATABASE "?"
+
+ADD TABLE "Ticket"
+  AREA "VENTAS"
+  LABEL "Ticket"
+  DUMP-NAME "ticket"
+
+ADD FIELD "IdTicket" OF "Ticket" AS integer 
+  FORMAT "->,>>>,>>9"
+  INITIAL "0"
+  LABEL "IdTicket"
+  POSITION 2
+  SQL-WIDTH 4
+  COLUMN-LABEL "IdTicket"
+  ORDER 10
+
+ADD FIELD "folioTicket" OF "Ticket" AS integer 
+  FORMAT "->,>>>,>>9"
+  INITIAL "0"
+  LABEL "FolioTicket"
+  POSITION 3
+  SQL-WIDTH 4
+  COLUMN-LABEL "FolioTicket"
+  ORDER 20
+
+ADD FIELD "Fecha" OF "Ticket" AS date 
+  FORMAT "99/99/99"
+  INITIAL ?
+  LABEL "Fecha"
+  POSITION 4
+  SQL-WIDTH 4
+  COLUMN-LABEL "Fecha"
+  ORDER 30
+
+ADD FIELD "IVA" OF "Ticket" AS decimal 
+  FORMAT "->>,>>9.99"
+  INITIAL "0"
+  LABEL "IVA"
+  POSITION 6
+  SQL-WIDTH 17
+  COLUMN-LABEL "IVA"
+  DECIMALS 2
+  ORDER 60
+
+ADD FIELD "Total" OF "Ticket" AS decimal 
+  FORMAT "->,>>>,>>9.99"
+  INITIAL "0"
+  LABEL "Total"
+  POSITION 7
+  SQL-WIDTH 17
+  COLUMN-LABEL "Total"
+  DECIMALS 2
+  ORDER 70
+
+ADD FIELD "Stat" OF "Ticket" AS integer 
+  FORMAT "->,>>>,>>9"
+  INITIAL "0"
+  LABEL "Stat"
+  POSITION 8
+  SQL-WIDTH 4
+  COLUMN-LABEL "Stat"
+  ORDER 80
+
+ADD FIELD "Copia" OF "Ticket" AS integer 
+  FORMAT "->,>>>,>>9"
+  INITIAL "0"
+  LABEL "Copia"
+  POSITION 9
+  SQL-WIDTH 4
+  COLUMN-LABEL "Copia"
+  ORDER 90
+
+ADD FIELD "IdCliente" OF "Ticket" AS integer 
+  FORMAT "->,>>>,>>9"
+  INITIAL "0"
+  LABEL "IdCliente"
+  POSITION 10
+  SQL-WIDTH 4
+  COLUMN-LABEL "IdCliente"
+  ORDER 50
+
+ADD FIELD "IdEmple" OF "Ticket" AS integer 
+  FORMAT "->,>>>,>>9"
+  INITIAL "0"
+  LABEL "IdEmpleado"
+  POSITION 11
+  SQL-WIDTH 4
+  COLUMN-LABEL "IdEmpleado"
+  ORDER 100
+
+ADD FIELD "IdCajon" OF "Ticket" AS integer 
+  FORMAT "->,>>>,>>9"
+  INITIAL "0"
+  LABEL "IdCajon"
+  POSITION 12
+  SQL-WIDTH 4
+  COLUMN-LABEL "IdCajon"
+  ORDER 110
+
+ADD FIELD "Efectivo" OF "Ticket" AS decimal 
+  FORMAT "->,>>>,>>9.99"
+  INITIAL "0"
+  LABEL "Efectivo"
+  POSITION 13
+  SQL-WIDTH 17
+  COLUMN-LABEL "Efectivo"
+  DECIMALS 2
+  ORDER 120
+
+ADD FIELD "Pago" OF "Ticket" AS decimal 
+  FORMAT "->>,>>9.99"
+  INITIAL "0"
+  LABEL "Pago"
+  POSITION 14
+  SQL-WIDTH 17
+  COLUMN-LABEL "Pago"
+  DECIMALS 2
+  ORDER 130
+
+ADD FIELD "Credito" OF "Ticket" AS integer 
+  FORMAT "->,>>>,>>9"
+  INITIAL "0"
+  LABEL "credito"
+  POSITION 15
+  SQL-WIDTH 4
+  COLUMN-LABEL "credito"
+  ORDER 140
+
+ADD FIELD "IdEmpresa" OF "Ticket" AS integer 
+  FORMAT "->,>>>,>>9"
+  INITIAL "0"
+  LABEL "Id Empresa"
+  POSITION 16
+  SQL-WIDTH 4
+  COLUMN-LABEL "IdEmpresa"
+  ORDER 150
+
+ADD FIELD "Hora" OF "Ticket" AS integer 
+  FORMAT "->,>>>,>>9"
+  INITIAL ""
+  LABEL "Hora"
+  POSITION 17
+  SQL-WIDTH 4
+  COLUMN-LABEL "HOra"
+  ORDER 40
+
+ADD INDEX "IdxTicket" ON "Ticket" 
+  AREA "VENTAS"
+  UNIQUE
+  PRIMARY
+  INDEX-FIELD "IdTicket" ASCENDING 
+
+ADD TABLE "Cliente"
+  AREA "COBRANZA"
+  LABEL "Cliente"
+  DUMP-NAME "cliente"
+
+ADD FIELD "IdCliente" OF "Cliente" AS integer 
+  FORMAT "->,>>>,>>9"
+  INITIAL "0"
+  LABEL "IdCliente"
+  POSITION 2
+  SQL-WIDTH 4
+  COLUMN-LABEL "IdCliente"
+  ORDER 10
+
+ADD FIELD "Nombre" OF "Cliente" AS character 
+  FORMAT "X(80)"
+  INITIAL ""
+  LABEL "Nombre"
+  POSITION 3
+  SQL-WIDTH 160
+  COLUMN-LABEL "Nombre"
+  ORDER 20
+
+ADD FIELD "Apodo" OF "Cliente" AS character 
+  FORMAT "X(40)"
+  INITIAL ""
+  LABEL "Apodo"
+  POSITION 4
+  SQL-WIDTH 80
+  COLUMN-LABEL "Apodo"
+  ORDER 30
+
+ADD FIELD "Ciudad" OF "Cliente" AS character 
+  FORMAT "X(40)"
+  INITIAL ""
+  LABEL "Ciudad"
+  POSITION 5
+  SQL-WIDTH 80
+  COLUMN-LABEL "Ciudad"
+  ORDER 40
+
+ADD FIELD "Saldo" OF "Cliente" AS decimal 
+  FORMAT "->,>>>,>>9.99"
+  INITIAL "0"
+  LABEL "Saldo"
+  POSITION 6
+  SQL-WIDTH 17
+  COLUMN-LABEL "Saldo"
+  DECIMALS 2
+  ORDER 50
+
+ADD FIELD "Stat" OF "Cliente" AS integer 
+  FORMAT "->,>>>,>>9"
+  INITIAL "0"
+  LABEL "Stat"
+  POSITION 7
+  SQL-WIDTH 4
+  COLUMN-LABEL "Stat"
+  ORDER 60
+
+ADD FIELD "SaldoCajas" OF "Cliente" AS integer 
+  FORMAT "->,>>>,>>9"
+  INITIAL "0"
+  LABEL "Saldo Cajas"
+  POSITION 8
+  SQL-WIDTH 4
+  COLUMN-LABEL "Saldo Cajas"
+  ORDER 70
+
+ADD INDEX "IdxCliente" ON "Cliente" 
+  AREA "COBRANZA"
+  UNIQUE
+  PRIMARY
+  INDEX-FIELD "IdCliente" ASCENDING 
+
+ADD TABLE "Articulo"
+  AREA "ALMACEN"
+  LABEL "Articulo"
+  DUMP-NAME "articulo"
+
+ADD FIELD "IdArticulo" OF "Articulo" AS integer 
+  FORMAT "->,>>>,>>9"
+  INITIAL "0"
+  LABEL "IdArticulo"
+  POSITION 2
+  SQL-WIDTH 4
+  COLUMN-LABEL "IdArticulo"
+  ORDER 10
+
+ADD FIELD "Nombre" OF "Articulo" AS character 
+  FORMAT "X(50)"
+  INITIAL ""
+  LABEL "Nombre"
+  POSITION 3
+  SQL-WIDTH 100
+  COLUMN-LABEL "Nombre"
+  ORDER 20
+
+ADD FIELD "Unidad" OF "Articulo" AS character 
+  FORMAT "X(8)"
+  INITIAL ""
+  LABEL "Unidad"
+  POSITION 4
+  SQL-WIDTH 16
+  COLUMN-LABEL "Unidad"
+  ORDER 30
+
+ADD FIELD "Stat" OF "Articulo" AS integer 
+  FORMAT "->,>>>,>>9"
+  INITIAL "0"
+  LABEL "Stat"
+  POSITION 5
+  SQL-WIDTH 4
+  COLUMN-LABEL "Stat"
+  ORDER 40
+
+ADD FIELD "orden" OF "Articulo" AS integer 
+  FORMAT "->,>>>,>>9"
+  INITIAL "0"
+  LABEL "orden"
+  POSITION 6
+  SQL-WIDTH 4
+  COLUMN-LABEL "orden"
+  ORDER 50
+
+ADD FIELD "Imagen" OF "Articulo" AS character 
+  FORMAT "X(100)"
+  INITIAL ""
+  LABEL "Imagen"
+  POSITION 7
+  SQL-WIDTH 200
+  COLUMN-LABEL "Imagen"
+  ORDER 60
+
+ADD FIELD "IdCategoria" OF "Articulo" AS integer 
+  FORMAT "->,>>>,>>9"
+  INITIAL "0"
+  LABEL "Categoría"
+  POSITION 8
+  SQL-WIDTH 4
+  COLUMN-LABEL "Categoría"
+  ORDER 70
+
+ADD FIELD "CodBar" OF "Articulo" AS character 
+  FORMAT "X(20)"
+  INITIAL ""
+  LABEL "Código"
+  POSITION 9
+  SQL-WIDTH 40
+  COLUMN-LABEL "Código"
+  ORDER 80
+
+ADD FIELD "Precio" OF "Articulo" AS decimal 
+  FORMAT "->,>>>,>>9.99"
+  INITIAL "0"
+  LABEL "Precio"
+  POSITION 10
+  SQL-WIDTH 17
+  COLUMN-LABEL "Precio"
+  DECIMALS 2
+  ORDER 90
+
+ADD FIELD "Mayoreo" OF "Articulo" AS decimal 
+  FORMAT "->>,>>9.99"
+  INITIAL "0"
+  LABEL "Mayoreo"
+  POSITION 11
+  SQL-WIDTH 17
+  COLUMN-LABEL "Mayoreo"
+  DECIMALS 2
+  ORDER 100
+
+ADD FIELD "Variedad" OF "Articulo" AS character 
+  FORMAT "X(50)"
+  INITIAL ""
+  LABEL "Variedad"
+  POSITION 12
+  SQL-WIDTH 100
+  COLUMN-LABEL "Variedad"
+  ORDER 110
+
+ADD FIELD "UnidMayoreo" OF "Articulo" AS decimal 
+  FORMAT "->>,>>9.99"
+  INITIAL "0"
+  LABEL "Unidades Mayoreo"
+  POSITION 13
+  SQL-WIDTH 17
+  COLUMN-LABEL "UniMayoreo"
+  DECIMALS 2
+  ORDER 120
+
+ADD INDEX "IdxArticulo" ON "Articulo" 
+  AREA "ALMACEN"
+  UNIQUE
+  PRIMARY
+  INDEX-FIELD "IdArticulo" ASCENDING 
+
+ADD INDEX "IdxArtCate" ON "Articulo" 
+  AREA "ALMACEN"
+  INDEX-FIELD "IdCategoria" ASCENDING 
+
+ADD TABLE "Inventario"
+  AREA "ALMACEN"
+  LABEL "Inventario"
+  DUMP-NAME "inventar"
+
+ADD FIELD "IdLote" OF "Inventario" AS integer 
+  FORMAT "->,>>>,>>9"
+  INITIAL "0"
+  LABEL "IdLote"
+  POSITION 2
+  SQL-WIDTH 4
+  COLUMN-LABEL "IdLote"
+  ORDER 10
+
+ADD FIELD "IdArticulo" OF "Inventario" AS integer 
+  FORMAT "->,>>>,>>9"
+  INITIAL "0"
+  LABEL "IdArticulo"
+  POSITION 3
+  SQL-WIDTH 4
+  COLUMN-LABEL "IdArticulo"
+  ORDER 20
+
+ADD FIELD "Variedad" OF "Inventario" AS character 
+  FORMAT "X(50)"
+  INITIAL ""
+  LABEL "Variedad"
+  POSITION 4
+  SQL-WIDTH 100
+  COLUMN-LABEL "Variedad"
+  ORDER 30
+
+ADD FIELD "PrecioLista" OF "Inventario" AS decimal 
+  FORMAT "->,>>>,>>9.99"
+  INITIAL "0"
+  LABEL "PrecioLista"
+  POSITION 5
+  SQL-WIDTH 17
+  COLUMN-LABEL "PrecioLista"
+  DECIMALS 2
+  ORDER 40
+
+ADD FIELD "PrecioMin" OF "Inventario" AS decimal 
+  FORMAT "->>,>>9.99"
+  INITIAL "0"
+  LABEL "PrecioMin"
+  POSITION 6
+  SQL-WIDTH 17
+  COLUMN-LABEL "PrecioMin"
+  DECIMALS 2
+  ORDER 50
+
+ADD FIELD "Costo" OF "Inventario" AS decimal 
+  FORMAT "->>,>>9.99"
+  INITIAL "0"
+  LABEL "Costo"
+  POSITION 7
+  SQL-WIDTH 17
+  COLUMN-LABEL "Costo"
+  DECIMALS 2
+  ORDER 60
+
+ADD FIELD "Existencia" OF "Inventario" AS decimal 
+  FORMAT "->,>>>,>>9.99"
+  INITIAL "0"
+  LABEL "Existencia"
+  POSITION 8
+  SQL-WIDTH 17
+  COLUMN-LABEL "Existencia"
+  DECIMALS 2
+  ORDER 70
+
+ADD FIELD "Stat" OF "Inventario" AS integer 
+  FORMAT "->,>>>,>>9"
+  INITIAL "0"
+  LABEL "Stat"
+  POSITION 9
+  SQL-WIDTH 4
+  COLUMN-LABEL "Stat"
+  ORDER 80
+
+ADD FIELD "PrecioCB" OF "Inventario" AS decimal 
+  FORMAT "->,>>>,>>9.99"
+  INITIAL "0"
+  LABEL "Precio Cj/Bt"
+  POSITION 10
+  SQL-WIDTH 17
+  COLUMN-LABEL "Precio Cj/Bt"
+  DECIMALS 2
+  ORDER 90
+
+ADD INDEX "IdxLote" ON "Inventario" 
+  AREA "ALMACEN"
+  UNIQUE
+  PRIMARY
+  INDEX-FIELD "IdLote" ASCENDING 
+
+ADD TABLE "DetTicket"
+  AREA "VENTAS"
+  LABEL "DetTicket"
+  DUMP-NAME "detticke"
+
+ADD FIELD "IdTicket" OF "DetTicket" AS integer 
+  FORMAT "->,>>>,>>9"
+  INITIAL "0"
+  LABEL "IdTicket"
+  POSITION 2
+  SQL-WIDTH 4
+  COLUMN-LABEL "IdTicket"
+  ORDER 10
+
+ADD FIELD "IdArticulo" OF "DetTicket" AS integer 
+  FORMAT "->,>>>,>>9"
+  INITIAL "0"
+  LABEL "IdArticulo"
+  POSITION 3
+  SQL-WIDTH 4
+  COLUMN-LABEL "IdArticulo"
+  ORDER 20
+
+ADD FIELD "IdLote" OF "DetTicket" AS integer 
+  FORMAT "->,>>>,>>9"
+  INITIAL "0"
+  LABEL "IdLote"
+  POSITION 4
+  SQL-WIDTH 4
+  COLUMN-LABEL "IdLote"
+  ORDER 30
+
+ADD FIELD "Cantidad" OF "DetTicket" AS decimal 
+  FORMAT "->,>>>,>>9.999"
+  INITIAL "0"
+  LABEL "Cantidad"
+  POSITION 5
+  SQL-WIDTH 17
+  COLUMN-LABEL "Cantidad"
+  DECIMALS 3
+  ORDER 40
+
+ADD FIELD "Precio" OF "DetTicket" AS decimal 
+  FORMAT "->>,>>9.99"
+  INITIAL "0"
+  LABEL "Precio"
+  POSITION 6
+  SQL-WIDTH 17
+  COLUMN-LABEL "Precio"
+  DECIMALS 2
+  ORDER 50
+
+ADD FIELD "BTCJ" OF "DetTicket" AS decimal 
+  FORMAT "->,>>>,>>9.99"
+  INITIAL "0"
+  LABEL "Bt/Cj"
+  POSITION 7
+  SQL-WIDTH 17
+  COLUMN-LABEL "Bt/Cj"
+  DECIMALS 2
+  ORDER 60
+
+ADD FIELD "Tara" OF "DetTicket" AS decimal 
+  FORMAT "->>,>>9.99"
+  INITIAL "0"
+  LABEL "Tara"
+  POSITION 8
+  SQL-WIDTH 17
+  COLUMN-LABEL "Tara"
+  DECIMALS 2
+  ORDER 70
+
+ADD TABLE "Entrada"
+  AREA "COMPRAS"
+  LABEL "Entrada"
+  DUMP-NAME "entrada"
+
+ADD FIELD "IdEntrada" OF "Entrada" AS integer 
+  FORMAT "->,>>>,>>9"
+  INITIAL "0"
+  LABEL "IdEntrada"
+  POSITION 2
+  SQL-WIDTH 4
+  COLUMN-LABEL "IdEntrada"
+  ORDER 10
+
+ADD FIELD "Proveedor" OF "Entrada" AS character 
+  FORMAT "X(50)"
+  INITIAL ""
+  LABEL "Proveedor"
+  POSITION 3
+  SQL-WIDTH 100
+  COLUMN-LABEL "Proveedor"
+  ORDER 20
+
+ADD FIELD "Fecha" OF "Entrada" AS date 
+  FORMAT "99/99/99"
+  INITIAL ?
+  LABEL "Fecha"
+  POSITION 4
+  SQL-WIDTH 4
+  COLUMN-LABEL "Fecha"
+  ORDER 30
+
+ADD FIELD "Referencia" OF "Entrada" AS character 
+  FORMAT "X(30)"
+  INITIAL ""
+  LABEL "Referencia"
+  POSITION 5
+  SQL-WIDTH 60
+  COLUMN-LABEL "Referencia"
+  ORDER 40
+
+ADD FIELD "IVA" OF "Entrada" AS decimal 
+  FORMAT "->>,>>9.99"
+  INITIAL "0"
+  LABEL "IVA"
+  POSITION 6
+  SQL-WIDTH 17
+  COLUMN-LABEL "IVA"
+  DECIMALS 2
+  ORDER 50
+
+ADD FIELD "Total" OF "Entrada" AS decimal 
+  FORMAT "->,>>>,>>9.99"
+  INITIAL "0"
+  LABEL "Total"
+  POSITION 7
+  SQL-WIDTH 17
+  COLUMN-LABEL "Total"
+  DECIMALS 2
+  ORDER 60
+
+ADD FIELD "Stat" OF "Entrada" AS integer 
+  FORMAT "->,>>>,>>9"
+  INITIAL "0"
+  LABEL "Stat"
+  POSITION 8
+  SQL-WIDTH 4
+  COLUMN-LABEL "Stat"
+  ORDER 70
+
+ADD INDEX "IdxEntrada" ON "Entrada" 
+  AREA "COMPRAS"
+  UNIQUE
+  PRIMARY
+  INDEX-FIELD "IdEntrada" ASCENDING 
+
+ADD TABLE "DetEntrada"
+  AREA "COMPRAS"
+  LABEL "DetEntrada"
+  DUMP-NAME "detentra"
+
+ADD FIELD "IdEntrada" OF "DetEntrada" AS integer 
+  FORMAT "->,>>>,>>9"
+  INITIAL "0"
+  LABEL "IdEntrada"
+  POSITION 2
+  SQL-WIDTH 4
+  COLUMN-LABEL "IdEntrada"
+  ORDER 10
+
+ADD FIELD "IdArticulo" OF "DetEntrada" AS integer 
+  FORMAT "->,>>>,>>9"
+  INITIAL "0"
+  LABEL "IdArticulo"
+  POSITION 3
+  SQL-WIDTH 4
+  COLUMN-LABEL "IdArticulo"
+  ORDER 20
+
+ADD FIELD "Variedad" OF "DetEntrada" AS character 
+  FORMAT "X(50)"
+  INITIAL ""
+  LABEL "Variedad"
+  POSITION 4
+  SQL-WIDTH 100
+  COLUMN-LABEL "Variedad"
+  ORDER 30
+
+ADD FIELD "Cantidad" OF "DetEntrada" AS decimal 
+  FORMAT "->,>>>,>>9.99"
+  INITIAL "0"
+  LABEL "Cantidad"
+  POSITION 5
+  SQL-WIDTH 17
+  COLUMN-LABEL "Cantidad"
+  DECIMALS 2
+  ORDER 40
+
+ADD FIELD "Costo" OF "DetEntrada" AS decimal 
+  FORMAT "->,>>>,>>9.99"
+  INITIAL "0"
+  LABEL "Costo"
+  POSITION 6
+  SQL-WIDTH 17
+  COLUMN-LABEL "Costo"
+  DECIMALS 2
+  ORDER 50
+
+ADD TABLE "siguientes"
+  AREA "CONFIG"
+  LABEL "Siguientes"
+  DUMP-NAME "siguient"
+
+ADD FIELD "Documento" OF "siguientes" AS character 
+  FORMAT "X(50)"
+  INITIAL ""
+  LABEL "Documento"
+  POSITION 2
+  SQL-WIDTH 100
+  COLUMN-LABEL "Documebto"
+  ORDER 10
+
+ADD FIELD "Siguiente" OF "siguientes" AS integer 
+  FORMAT "->,>>>,>>9"
+  INITIAL "0"
+  LABEL "Siguiente"
+  POSITION 3
+  SQL-WIDTH 4
+  COLUMN-LABEL "Siguiente"
+  ORDER 20
+
+ADD TABLE "Caja"
+  AREA "VENTAS"
+  LABEL "Caja"
+  DESCRIPTION "caja"
+  DUMP-NAME "caja"
+
+ADD FIELD "IdCaja" OF "Caja" AS integer 
+  FORMAT "->,>>>,>>9"
+  INITIAL "0"
+  LABEL "IdCaja"
+  POSITION 2
+  SQL-WIDTH 4
+  COLUMN-LABEL "IdCaja"
+  ORDER 10
+
+ADD FIELD "Hora" OF "Caja" AS character 
+  FORMAT "X(8)"
+  INITIAL ""
+  LABEL "Hora"
+  POSITION 3
+  SQL-WIDTH 16
+  COLUMN-LABEL "Hora"
+  ORDER 30
+
+ADD FIELD "Tipo" OF "Caja" AS integer 
+  FORMAT "->,>>>,>>9"
+  INITIAL "0"
+  LABEL "Tipo"
+  POSITION 4
+  SQL-WIDTH 4
+  COLUMN-LABEL "Tipo"
+  ORDER 40
+
+ADD FIELD "Referencia" OF "Caja" AS character 
+  FORMAT "X(80)"
+  INITIAL ""
+  LABEL "Referencia"
+  POSITION 5
+  SQL-WIDTH 160
+  COLUMN-LABEL "Referencia"
+  ORDER 50
+
+ADD FIELD "Cantidad" OF "Caja" AS decimal 
+  FORMAT "->,>>>,>>9.99"
+  INITIAL "0"
+  LABEL "Cantidad"
+  POSITION 6
+  SQL-WIDTH 17
+  COLUMN-LABEL "Cantidad"
+  DECIMALS 2
+  ORDER 60
+
+ADD FIELD "Stat" OF "Caja" AS integer 
+  FORMAT "->,>>>,>>9"
+  INITIAL "0"
+  LABEL "Stat"
+  POSITION 7
+  SQL-WIDTH 4
+  COLUMN-LABEL "Stat"
+  ORDER 70
+
+ADD FIELD "Fecha" OF "Caja" AS date 
+  FORMAT "99/99/99"
+  INITIAL ?
+  LABEL "Fecha"
+  POSITION 8
+  SQL-WIDTH 4
+  COLUMN-LABEL "Fecha"
+  ORDER 20
+
+ADD FIELD "IdCajon" OF "Caja" AS integer 
+  FORMAT "->,>>>,>>9"
+  INITIAL "0"
+  LABEL "IdCajon"
+  POSITION 9
+  SQL-WIDTH 4
+  COLUMN-LABEL "IdCajon"
+  ORDER 80
+
+ADD FIELD "IdCorte" OF "Caja" AS integer 
+  FORMAT "->,>>>,>>9"
+  INITIAL "0"
+  LABEL "IdCorte"
+  POSITION 10
+  SQL-WIDTH 4
+  COLUMN-LABEL "IdCorte"
+  ORDER 90
+
+ADD INDEX "IdxCaja" ON "Caja" 
+  AREA "VENTAS"
+  UNIQUE
+  PRIMARY
+  DESCRIPTION "Indice de caja"
+  INDEX-FIELD "IdCaja" ASCENDING 
+
+ADD TABLE "Cajon"
+  AREA "VENTAS"
+  LABEL "Cajon"
+  DUMP-NAME "cajon"
+
+ADD FIELD "IdCajon" OF "Cajon" AS integer 
+  FORMAT "->,>>>,>>9"
+  INITIAL "0"
+  LABEL "IdCajon"
+  POSITION 2
+  SQL-WIDTH 4
+  COLUMN-LABEL "IdCajon"
+  ORDER 10
+
+ADD FIELD "Detalles" OF "Cajon" AS character 
+  FORMAT "X(50)"
+  INITIAL ""
+  LABEL "Detalles"
+  POSITION 3
+  SQL-WIDTH 100
+  COLUMN-LABEL "Detalles"
+  ORDER 20
+
+ADD FIELD "Saldo" OF "Cajon" AS decimal 
+  FORMAT "->,>>>,>>9.99"
+  INITIAL "0"
+  LABEL "Saldo"
+  POSITION 4
+  SQL-WIDTH 17
+  COLUMN-LABEL "Saldo"
+  DECIMALS 2
+  ORDER 30
+
+ADD FIELD "Stat" OF "Cajon" AS integer 
+  FORMAT "->,>>>,>>9"
+  INITIAL "0"
+  LABEL "Stat"
+  POSITION 5
+  SQL-WIDTH 4
+  COLUMN-LABEL "Stat"
+  ORDER 40
+
+ADD INDEX "IdxCajon" ON "Cajon" 
+  AREA "VENTAS"
+  UNIQUE
+  PRIMARY
+  DESCRIPTION "indice de cajones"
+  INDEX-FIELD "IdCajon" ASCENDING 
+
+ADD TABLE "Cxc"
+  AREA "COBRANZA"
+  LABEL "Cxc"
+  DUMP-NAME "cxc"
+
+ADD FIELD "IdCxc" OF "Cxc" AS integer 
+  FORMAT "->,>>>,>>9"
+  INITIAL "0"
+  LABEL "IdCxc"
+  POSITION 2
+  SQL-WIDTH 4
+  COLUMN-LABEL "IdCxc"
+  ORDER 10
+
+ADD FIELD "Fecha" OF "Cxc" AS date 
+  FORMAT "99/99/99"
+  INITIAL ?
+  LABEL "Fecha"
+  POSITION 3
+  SQL-WIDTH 4
+  COLUMN-LABEL "Fecha"
+  ORDER 20
+
+ADD FIELD "FEchaVen" OF "Cxc" AS date 
+  FORMAT "99/99/99"
+  INITIAL ?
+  LABEL "FechaVen"
+  POSITION 4
+  SQL-WIDTH 4
+  COLUMN-LABEL "FechaVen"
+  ORDER 30
+
+ADD FIELD "Referencia" OF "Cxc" AS character 
+  FORMAT "X(50)"
+  INITIAL ""
+  LABEL "Referencia"
+  POSITION 5
+  SQL-WIDTH 100
+  COLUMN-LABEL "Referencia"
+  ORDER 40
+
+ADD FIELD "Saldo" OF "Cxc" AS decimal 
+  FORMAT "->,>>>,>>9.99"
+  INITIAL "0"
+  LABEL "Saldo"
+  POSITION 6
+  SQL-WIDTH 17
+  COLUMN-LABEL "Saldo"
+  DECIMALS 2
+  ORDER 50
+
+ADD FIELD "Stat" OF "Cxc" AS integer 
+  FORMAT "->,>>>,>>9"
+  INITIAL "0"
+  LABEL "Stat"
+  POSITION 7
+  SQL-WIDTH 4
+  COLUMN-LABEL "Stat"
+  ORDER 60
+
+ADD FIELD "IdCliente" OF "Cxc" AS integer 
+  FORMAT "->,>>>,>>9"
+  INITIAL "0"
+  LABEL "IdCliente"
+  POSITION 8
+  SQL-WIDTH 4
+  COLUMN-LABEL "IdCliente"
+  ORDER 70
+
+ADD FIELD "IdEmpresa" OF "Cxc" AS integer 
+  FORMAT "->,>>>,>>9"
+  INITIAL "0"
+  LABEL "Id Empresa"
+  POSITION 9
+  SQL-WIDTH 4
+  COLUMN-LABEL "IdEmpresa"
+  ORDER 80
+
+ADD INDEX "IdxCxc" ON "Cxc" 
+  AREA "COMPRAS"
+  UNIQUE
+  PRIMARY
+  INDEX-FIELD "IdCxc" ASCENDING 
+
+ADD TABLE "DetCxc"
+  AREA "COMPRAS"
+  LABEL "Detalle Cxc"
+  DUMP-NAME "detcxc"
+
+ADD FIELD "IdCxc" OF "DetCxc" AS integer 
+  FORMAT "->,>>>,>>9"
+  INITIAL "0"
+  LABEL "IdCxc"
+  POSITION 2
+  SQL-WIDTH 4
+  COLUMN-LABEL "IdCxc"
+  ORDER 10
+
+ADD FIELD "Fecha" OF "DetCxc" AS date 
+  FORMAT "99/99/99"
+  INITIAL ?
+  LABEL "Fecha"
+  POSITION 3
+  SQL-WIDTH 4
+  COLUMN-LABEL "Fecha"
+  ORDER 20
+
+ADD FIELD "Concepto" OF "DetCxc" AS character 
+  FORMAT "X(50)"
+  INITIAL ""
+  LABEL "Concepto"
+  POSITION 4
+  SQL-WIDTH 100
+  COLUMN-LABEL "Concepto"
+  ORDER 30
+
+ADD FIELD "Referencia" OF "DetCxc" AS character 
+  FORMAT "X(50)"
+  INITIAL ""
+  LABEL "Referencia"
+  POSITION 5
+  SQL-WIDTH 100
+  COLUMN-LABEL "Referencia"
+  ORDER 40
+
+ADD FIELD "Importe" OF "DetCxc" AS decimal 
+  FORMAT "->,>>>,>>9.99"
+  INITIAL "0"
+  LABEL "Importe"
+  POSITION 6
+  SQL-WIDTH 17
+  COLUMN-LABEL "Importe"
+  DECIMALS 2
+  ORDER 50
+
+ADD FIELD "Tipo" OF "DetCxc" AS integer 
+  FORMAT "->,>>>,>>9"
+  INITIAL "0"
+  LABEL "Tipo"
+  POSITION 7
+  SQL-WIDTH 4
+  COLUMN-LABEL "Tipo"
+  ORDER 60
+
+ADD FIELD "IdPago" OF "DetCxc" AS integer 
+  FORMAT "->,>>>,>>9"
+  INITIAL "0"
+  LABEL "IdPago"
+  POSITION 8
+  SQL-WIDTH 4
+  COLUMN-LABEL "IdPago"
+  ORDER 70
+
+ADD TABLE "empleado"
+  AREA "ALMACEN"
+  LABEL "empleado"
+  DUMP-NAME "empleado"
+
+ADD FIELD "IdEmple" OF "empleado" AS integer 
+  FORMAT "->,>>>,>>9"
+  INITIAL "0"
+  LABEL "IdEmpleado"
+  POSITION 2
+  SQL-WIDTH 4
+  COLUMN-LABEL "IdEmpleado"
+  ORDER 10
+
+ADD FIELD "Nombre" OF "empleado" AS character 
+  FORMAT "X(50)"
+  INITIAL ""
+  LABEL "Empleado"
+  POSITION 3
+  SQL-WIDTH 100
+  COLUMN-LABEL "Nombre"
+  ORDER 20
+
+ADD FIELD "Stat" OF "empleado" AS integer 
+  FORMAT "->,>>>,>>9"
+  INITIAL "0"
+  LABEL "Stat"
+  POSITION 4
+  SQL-WIDTH 4
+  COLUMN-LABEL "Stat"
+  ORDER 30
+
+ADD INDEX "IdxEmple" ON "empleado" 
+  AREA "ALMACEN"
+  UNIQUE
+  PRIMARY
+  INDEX-FIELD "IdEmple" ASCENDING 
+
+ADD TABLE "Corte"
+  AREA "VENTAS"
+  LABEL "corte"
+  DUMP-NAME "corte"
+
+ADD FIELD "IdCorte" OF "Corte" AS integer 
+  FORMAT "->,>>>,>>9"
+  INITIAL "0"
+  LABEL "IdCorte"
+  POSITION 2
+  SQL-WIDTH 4
+  COLUMN-LABEL "IdCorte"
+  ORDER 10
+
+ADD FIELD "FechaCorte" OF "Corte" AS date 
+  FORMAT "99/99/99"
+  INITIAL ?
+  LABEL "Fecha Corte"
+  POSITION 3
+  SQL-WIDTH 4
+  COLUMN-LABEL "Fecha corte"
+  ORDER 20
+
+ADD FIELD "Stat" OF "Corte" AS integer 
+  FORMAT "->,>>>,>>9"
+  INITIAL "0"
+  LABEL "Stat"
+  POSITION 4
+  SQL-WIDTH 4
+  COLUMN-LABEL "Stat"
+  ORDER 30
+
+ADD FIELD "IdCajon" OF "Corte" AS integer 
+  FORMAT "->,>>>,>>9"
+  INITIAL "0"
+  LABEL "IdCajon"
+  POSITION 5
+  SQL-WIDTH 4
+  COLUMN-LABEL "IdCajon"
+  ORDER 40
+
+ADD FIELD "Saldo" OF "Corte" AS decimal 
+  FORMAT "->,>>>,>>9.99"
+  INITIAL "0"
+  LABEL "Saldo"
+  POSITION 6
+  SQL-WIDTH 17
+  COLUMN-LABEL "Saldo"
+  DECIMALS 2
+  ORDER 50
+
+ADD TABLE "Kardex"
+  AREA "ALMACEN"
+  LABEL "Kardex"
+  DUMP-NAME "kardex"
+
+ADD FIELD "IdKardex" OF "Kardex" AS integer 
+  FORMAT "->,>>>,>>9"
+  INITIAL "0"
+  LABEL "IdKardex"
+  POSITION 2
+  SQL-WIDTH 4
+  COLUMN-LABEL "IdKardex"
+  ORDER 10
+
+ADD FIELD "Fecha" OF "Kardex" AS date 
+  FORMAT "99/99/99"
+  INITIAL ?
+  LABEL "Fecha"
+  POSITION 3
+  SQL-WIDTH 4
+  COLUMN-LABEL "Fecha"
+  ORDER 20
+
+ADD FIELD "Referencia" OF "Kardex" AS character 
+  FORMAT "X(50)"
+  INITIAL ""
+  LABEL "Referencia"
+  POSITION 4
+  SQL-WIDTH 100
+  COLUMN-LABEL "Referencia"
+  ORDER 30
+
+ADD FIELD "CliPro" OF "Kardex" AS integer 
+  FORMAT "->,>>>,>>9"
+  INITIAL "0"
+  LABEL "Cli/Pro"
+  POSITION 5
+  SQL-WIDTH 4
+  COLUMN-LABEL "Cli/Pro"
+  ORDER 40
+
+ADD FIELD "Cantidad" OF "Kardex" AS decimal 
+  FORMAT "->,>>>,>>9.99"
+  INITIAL "0"
+  LABEL "Cantidad"
+  POSITION 6
+  SQL-WIDTH 17
+  COLUMN-LABEL "Cantidad"
+  DECIMALS 2
+  ORDER 50
+
+ADD FIELD "Costo" OF "Kardex" AS decimal 
+  FORMAT "->>,>>9.99"
+  INITIAL "0"
+  LABEL "Costo"
+  POSITION 7
+  SQL-WIDTH 17
+  COLUMN-LABEL "Costo"
+  DECIMALS 2
+  ORDER 60
+
+ADD FIELD "Precio" OF "Kardex" AS decimal 
+  FORMAT "->>,>>9.99"
+  INITIAL "0"
+  LABEL "Precio"
+  POSITION 8
+  SQL-WIDTH 17
+  COLUMN-LABEL "Precio"
+  DECIMALS 2
+  ORDER 70
+
+ADD FIELD "IdMovimiento" OF "Kardex" AS integer 
+  FORMAT "->,>>>,>>9"
+  INITIAL "0"
+  LABEL "IdMovimiento"
+  POSITION 9
+  SQL-WIDTH 4
+  COLUMN-LABEL "IdMovimiento"
+  ORDER 80
+
+ADD FIELD "IdLote" OF "Kardex" AS integer 
+  FORMAT "->,>>>,>>9"
+  INITIAL "0"
+  LABEL "IdLote"
+  POSITION 10
+  SQL-WIDTH 4
+  COLUMN-LABEL "IdLote"
+  ORDER 90
+
+ADD INDEX "IdxKardex" ON "Kardex" 
+  AREA "ALMACEN"
+  UNIQUE
+  PRIMARY
+  INDEX-FIELD "IdKardex" ASCENDING 
+
+ADD TABLE "Movimiento"
+  AREA "ALMACEN"
+  LABEL "Movimiento"
+  DUMP-NAME "movimien"
+
+ADD FIELD "IdMovimiento" OF "Movimiento" AS integer 
+  FORMAT "->,>>>,>>9"
+  INITIAL "0"
+  LABEL "IdMovimiento"
+  POSITION 2
+  SQL-WIDTH 4
+  COLUMN-LABEL "IdMovimiento"
+  ORDER 10
+
+ADD FIELD "Descripcion" OF "Movimiento" AS character 
+  FORMAT "X(50)"
+  INITIAL ""
+  LABEL "Descripcion"
+  POSITION 3
+  SQL-WIDTH 100
+  COLUMN-LABEL "Descripcion"
+  ORDER 20
+
+ADD INDEX "IdxMov" ON "Movimiento" 
+  AREA "ALMACEN"
+  UNIQUE
+  PRIMARY
+  INDEX-FIELD "IdMovimiento" ASCENDING 
+
+ADD TABLE "Usuarios"
+  AREA "CONFIG"
+  LABEL "Usuarios"
+  DUMP-NAME "usuarios"
+
+ADD FIELD "IdUsuario" OF "Usuarios" AS integer 
+  FORMAT "->,>>>,>>9"
+  INITIAL "0"
+  LABEL "IdUsuario"
+  POSITION 2
+  SQL-WIDTH 4
+  COLUMN-LABEL "IdUsuario"
+  ORDER 10
+
+ADD FIELD "Nombre" OF "Usuarios" AS character 
+  FORMAT "X(50)"
+  INITIAL ""
+  LABEL "Nombre"
+  POSITION 3
+  SQL-WIDTH 100
+  COLUMN-LABEL "Usuario"
+  ORDER 20
+
+ADD FIELD "Passwd" OF "Usuarios" AS character 
+  FORMAT "X(15)"
+  INITIAL ""
+  LABEL "Password"
+  POSITION 4
+  SQL-WIDTH 30
+  COLUMN-LABEL "Password"
+  ORDER 30
+
+ADD FIELD "Stat" OF "Usuarios" AS integer 
+  FORMAT "->,>>>,>>9"
+  INITIAL "0"
+  LABEL "Stat"
+  POSITION 5
+  SQL-WIDTH 4
+  COLUMN-LABEL "Stat"
+  ORDER 40
+
+ADD FIELD "Nivel" OF "Usuarios" AS integer 
+  FORMAT "->,>>>,>>9"
+  INITIAL "0"
+  LABEL "nivel"
+  POSITION 6
+  SQL-WIDTH 4
+  COLUMN-LABEL "nivel"
+  ORDER 50
+
+ADD TABLE "Funcion"
+  AREA "CONFIG"
+  LABEL "Funcion"
+  DUMP-NAME "funcion"
+
+ADD FIELD "IdFuncion" OF "Funcion" AS integer 
+  FORMAT "->,>>>,>>9"
+  INITIAL "0"
+  LABEL "IdFuncion"
+  POSITION 2
+  SQL-WIDTH 4
+  COLUMN-LABEL "IdFuncion"
+  ORDER 10
+
+ADD FIELD "Descripcion" OF "Funcion" AS character 
+  FORMAT "X(50)"
+  INITIAL ""
+  LABEL "Descripcion"
+  POSITION 3
+  SQL-WIDTH 100
+  COLUMN-LABEL "Descripcion"
+  ORDER 20
+
+ADD TABLE "Categoria"
+  AREA "ALMACEN"
+  LABEL "Categoria"
+  DUMP-NAME "categori"
+
+ADD FIELD "IdCategoria" OF "Categoria" AS integer 
+  FORMAT "->,>>>,>>9"
+  INITIAL "0"
+  LABEL "Categoría"
+  POSITION 2
+  SQL-WIDTH 4
+  COLUMN-LABEL "Categoría"
+  ORDER 10
+
+ADD FIELD "Descripcion" OF "Categoria" AS character 
+  FORMAT "X(50)"
+  INITIAL ""
+  LABEL "Descripcion"
+  POSITION 3
+  SQL-WIDTH 100
+  COLUMN-LABEL "Descripcion"
+  ORDER 20
+
+ADD FIELD "Stat" OF "Categoria" AS integer 
+  FORMAT "->,>>>,>>9"
+  INITIAL "0"
+  LABEL "Estado"
+  POSITION 4
+  SQL-WIDTH 4
+  COLUMN-LABEL "Estado"
+  ORDER 30
+
+ADD FIELD "Orden" OF "Categoria" AS integer 
+  FORMAT "->,>>>,>>9"
+  INITIAL "0"
+  LABEL "Orden"
+  POSITION 5
+  SQL-WIDTH 4
+  COLUMN-LABEL "Orden"
+  ORDER 40
+
+ADD INDEX "IdxCatego" ON "Categoria" 
+  AREA "ALMACEN"
+  UNIQUE
+  PRIMARY
+  DESCRIPTION "Indice Categoria"
+  INDEX-FIELD "IdCategoria" ASCENDING 
+
+ADD TABLE "Plasticos"
+  AREA "ALMACEN"
+  LABEL "Plasticos"
+  DUMP-NAME "plastico"
+
+ADD FIELD "IdPla" OF "Plasticos" AS integer 
+  FORMAT "->,>>>,>>9"
+  INITIAL "0"
+  LABEL "IdPlasticos"
+  POSITION 2
+  SQL-WIDTH 4
+  COLUMN-LABEL "IdPlasticos"
+  ORDER 10
+
+ADD FIELD "IdCliente" OF "Plasticos" AS integer 
+  FORMAT "->,>>>,>>9"
+  INITIAL "0"
+  LABEL "IdCliente"
+  POSITION 3
+  SQL-WIDTH 4
+  COLUMN-LABEL "IdCliente"
+  ORDER 20
+
+ADD FIELD "Fecha" OF "Plasticos" AS date 
+  FORMAT "99/99/99"
+  INITIAL ?
+  LABEL "Fecha"
+  POSITION 4
+  SQL-WIDTH 4
+  COLUMN-LABEL "Fecha"
+  ORDER 30
+
+ADD FIELD "Cantidad" OF "Plasticos" AS integer 
+  FORMAT "->,>>>,>>9"
+  INITIAL "0"
+  LABEL "Cantidad"
+  POSITION 5
+  SQL-WIDTH 4
+  COLUMN-LABEL "Cantidad"
+  ORDER 40
+
+ADD FIELD "TipoMov" OF "Plasticos" AS integer 
+  FORMAT "->,>>>,>>9"
+  INITIAL "0"
+  LABEL "Tipo Mov."
+  POSITION 6
+  SQL-WIDTH 4
+  COLUMN-LABEL "Tipo Mov."
+  ORDER 50
+
+ADD FIELD "IdTicket" OF "Plasticos" AS integer 
+  FORMAT "->,>>>,>>9"
+  INITIAL "0"
+  LABEL "IdTicket"
+  POSITION 7
+  SQL-WIDTH 4
+  COLUMN-LABEL "IdTicket"
+  ORDER 60
+
+ADD FIELD "Importe" OF "Plasticos" AS logical 
+  FORMAT "yes/no"
+  INITIAL "no"
+  LABEL "Importe"
+  POSITION 8
+  SQL-WIDTH 1
+  COLUMN-LABEL "Importe"
+  ORDER 70
+
+ADD FIELD "IdEmpresa" OF "Plasticos" AS integer 
+  FORMAT "->,>>>,>>9"
+  INITIAL "0"
+  LABEL "Id Empresa"
+  POSITION 9
+  SQL-WIDTH 4
+  COLUMN-LABEL "IdEmpresa"
+  ORDER 80
+
+ADD INDEX "IdxPla" ON "Plasticos" 
+  AREA "ALMACEN"
+  UNIQUE
+  PRIMARY
+  INDEX-FIELD "IdPla" ASCENDING 
+
+ADD TABLE "Importes"
+  AREA "ALMACEN"
+  LABEL "Importes"
+  DUMP-NAME "importes"
+
+ADD FIELD "IdImporte" OF "Importes" AS integer 
+  FORMAT "->,>>>,>>9"
+  INITIAL "0"
+  LABEL "Id Importe"
+  POSITION 2
+  SQL-WIDTH 4
+  COLUMN-LABEL "Id Importe"
+  ORDER 10
+
+ADD FIELD "IdCliente" OF "Importes" AS integer 
+  FORMAT "->,>>>,>>9"
+  INITIAL "0"
+  LABEL "IdCliente"
+  POSITION 3
+  SQL-WIDTH 4
+  COLUMN-LABEL "IdCliente"
+  ORDER 20
+
+ADD FIELD "Fecha" OF "Importes" AS date 
+  FORMAT "99/99/99"
+  INITIAL ?
+  LABEL "Fecha"
+  POSITION 4
+  SQL-WIDTH 4
+  COLUMN-LABEL "Fecha"
+  ORDER 30
+
+ADD FIELD "Cantidad" OF "Importes" AS integer 
+  FORMAT "->,>>>,>>9"
+  INITIAL "0"
+  LABEL "Cantidad"
+  POSITION 5
+  SQL-WIDTH 4
+  COLUMN-LABEL "Cantidad"
+  ORDER 40
+
+ADD FIELD "Importe" OF "Importes" AS integer 
+  FORMAT "->,>>>,>>9"
+  INITIAL "0"
+  LABEL "Importe"
+  POSITION 6
+  SQL-WIDTH 4
+  COLUMN-LABEL "Importe"
+  ORDER 50
+
+ADD FIELD "IdTicket" OF "Importes" AS integer 
+  FORMAT "->,>>>,>>9"
+  INITIAL "0"
+  LABEL "IdTicket"
+  POSITION 7
+  SQL-WIDTH 4
+  COLUMN-LABEL "IdTicket"
+  ORDER 60
+
+ADD FIELD "IdEmpresa" OF "Importes" AS integer 
+  FORMAT "->,>>>,>>9"
+  INITIAL "0"
+  LABEL "Id Empresa"
+  POSITION 8
+  SQL-WIDTH 4
+  COLUMN-LABEL "IdEmpresa"
+  ORDER 70
+
+ADD INDEX "IdxImporte" ON "Importes" 
+  AREA "ALMACEN"
+  UNIQUE
+  PRIMARY
+  INDEX-FIELD "IdImporte" ASCENDING 
+
+ADD TABLE "KardexCJ"
+  AREA "ALMACEN"
+  LABEL "KardexCJ"
+  DUMP-NAME "kardexcj"
+
+ADD FIELD "IdKardexCj" OF "KardexCJ" AS integer 
+  FORMAT "->,>>>,>>9"
+  INITIAL "0"
+  LABEL "Id Kardex Cj"
+  POSITION 2
+  SQL-WIDTH 4
+  COLUMN-LABEL "Id Kardex CJ"
+  ORDER 10
+
+ADD FIELD "Fecha" OF "KardexCJ" AS date 
+  FORMAT "99/99/99"
+  INITIAL ?
+  LABEL "Fecha"
+  POSITION 3
+  SQL-WIDTH 4
+  COLUMN-LABEL "Fecha"
+  ORDER 20
+
+ADD FIELD "TipoMov" OF "KardexCJ" AS integer 
+  FORMAT "->,>>>,>>9"
+  INITIAL "0"
+  LABEL "Tipo Mov."
+  POSITION 4
+  SQL-WIDTH 4
+  COLUMN-LABEL "Tipo Mov."
+  ORDER 30
+
+ADD FIELD "Cantidad" OF "KardexCJ" AS integer 
+  FORMAT "->,>>>,>>9"
+  INITIAL "0"
+  LABEL "Cantidad"
+  POSITION 5
+  SQL-WIDTH 4
+  COLUMN-LABEL "Cantidad"
+  ORDER 40
+
+ADD FIELD "IdCliente" OF "KardexCJ" AS integer 
+  FORMAT "->,>>>,>>9"
+  INITIAL "0"
+  LABEL "IdCliente"
+  POSITION 6
+  SQL-WIDTH 4
+  COLUMN-LABEL "IdCliente"
+  ORDER 50
+
+ADD FIELD "IdImporte" OF "KardexCJ" AS integer 
+  FORMAT "->,>>>,>>9"
+  INITIAL "0"
+  LABEL "Id Importe"
+  POSITION 7
+  SQL-WIDTH 4
+  COLUMN-LABEL "Id Importe"
+  ORDER 60
+
+ADD FIELD "IdTicket" OF "KardexCJ" AS integer 
+  FORMAT "->,>>>,>>9"
+  INITIAL "0"
+  LABEL "IdTicket"
+  POSITION 8
+  SQL-WIDTH 4
+  COLUMN-LABEL "IdTicket"
+  ORDER 70
+
+ADD FIELD "Descripcion" OF "KardexCJ" AS character 
+  FORMAT "X(50)"
+  INITIAL ""
+  LABEL "Descripción"
+  POSITION 9
+  SQL-WIDTH 100
+  COLUMN-LABEL "Descripción"
+  ORDER 80
+
+ADD INDEX "IdxKardexCj" ON "KardexCJ" 
+  AREA "ALMACEN"
+  UNIQUE
+  PRIMARY
+  INDEX-FIELD "IdKardexCj" ASCENDING 
+
+ADD TABLE "ExaCj"
+  AREA "ALMACEN"
+  LABEL "ExaCj"
+  DUMP-NAME "exacj"
+
+ADD FIELD "IdExaCj" OF "ExaCj" AS integer 
+  FORMAT "->,>>>,>>9"
+  INITIAL "0"
+  LABEL "IdExaCaja"
+  POSITION 2
+  SQL-WIDTH 4
+  COLUMN-LABEL "IdExaCaja"
+  ORDER 10
+
+ADD FIELD "ExistenciaCj" OF "ExaCj" AS integer 
+  FORMAT "->,>>>,>>9"
+  INITIAL "0"
+  LABEL "Existencia"
+  POSITION 3
+  SQL-WIDTH 4
+  COLUMN-LABEL "Existencia"
+  ORDER 20
+
+ADD FIELD "ExistenciaNva" OF "ExaCj" AS integer 
+  FORMAT "->,>>>,>>9"
+  INITIAL "0"
+  LABEL "ExistenciaNva"
+  POSITION 4
+  SQL-WIDTH 4
+  COLUMN-LABEL "ExistenciaNva"
+  ORDER 30
+
+ADD INDEX "IdxExaCj" ON "ExaCj" 
+  AREA "ALMACEN"
+  UNIQUE
+  PRIMARY
+  INDEX-FIELD "IdExaCj" ASCENDING 
+
+ADD TABLE "PagoCte"
+  AREA "PAGOS"
+  LABEL "Pago Cliente"
+  DUMP-NAME "pago"
+
+ADD FIELD "IdPago" OF "PagoCte" AS integer 
+  FORMAT "->,>>>,>>9"
+  INITIAL "0"
+  LABEL "IdPago"
+  POSITION 2
+  SQL-WIDTH 4
+  COLUMN-LABEL "IdPago"
+  ORDER 10
+
+ADD FIELD "IdCliente" OF "PagoCte" AS integer 
+  FORMAT "->,>>>,>>9"
+  INITIAL "0"
+  LABEL "IdCliente"
+  POSITION 3
+  SQL-WIDTH 4
+  COLUMN-LABEL "IdCliente"
+  ORDER 20
+
+ADD FIELD "Fecha" OF "PagoCte" AS date 
+  FORMAT "99/99/99"
+  INITIAL ?
+  LABEL "Fecha"
+  POSITION 4
+  SQL-WIDTH 4
+  COLUMN-LABEL "Fecha"
+  ORDER 30
+
+ADD FIELD "Hora" OF "PagoCte" AS character 
+  FORMAT "X(8)"
+  INITIAL ""
+  LABEL "Hora"
+  POSITION 5
+  SQL-WIDTH 16
+  COLUMN-LABEL "Hora"
+  ORDER 40
+
+ADD FIELD "Importe" OF "PagoCte" AS decimal 
+  FORMAT "->,>>>,>>9.99"
+  INITIAL "0"
+  LABEL "Importe"
+  POSITION 6
+  SQL-WIDTH 17
+  COLUMN-LABEL "Importe"
+  DECIMALS 2
+  ORDER 50
+
+ADD FIELD "IdEmpresa" OF "PagoCte" AS integer 
+  FORMAT "->,>>>,>>9"
+  INITIAL "0"
+  LABEL "Id Empresa"
+  POSITION 7
+  SQL-WIDTH 4
+  COLUMN-LABEL "IdEmpresa"
+  ORDER 60
+
+ADD INDEX "IdxPago" ON "PagoCte" 
+  AREA "PAGOS"
+  UNIQUE
+  PRIMARY
+  DESCRIPTION "Pago"
+  INDEX-FIELD "IdPago" ASCENDING 
+
+ADD TABLE "Empresa"
+  AREA "CONFIG"
+  LABEL "Empresa"
+  DUMP-NAME "empresa"
+
+ADD FIELD "IdEmpresa" OF "Empresa" AS integer 
+  FORMAT "->,>>>,>>9"
+  INITIAL "0"
+  LABEL "Id Empresa"
+  POSITION 2
+  SQL-WIDTH 4
+  COLUMN-LABEL "IdEmpresa"
+  ORDER 10
+
+ADD FIELD "Nombre" OF "Empresa" AS character 
+  FORMAT "X(80)"
+  INITIAL ""
+  LABEL "Nombre"
+  POSITION 3
+  SQL-WIDTH 160
+  COLUMN-LABEL "Nombre"
+  ORDER 20
+
+ADD FIELD "RSocial" OF "Empresa" AS character 
+  FORMAT "X(80)"
+  INITIAL ""
+  LABEL "Razón social"
+  POSITION 4
+  SQL-WIDTH 160
+  COLUMN-LABEL "R. Social"
+  ORDER 30
+
+ADD FIELD "Domicilio" OF "Empresa" AS character 
+  FORMAT "X(80)"
+  INITIAL ""
+  LABEL "Domicilio"
+  POSITION 5
+  SQL-WIDTH 160
+  COLUMN-LABEL "Domicilio"
+  ORDER 40
+
+ADD FIELD "Ciudad" OF "Empresa" AS character 
+  FORMAT "X(50)"
+  INITIAL ""
+  LABEL "Ciudad"
+  POSITION 6
+  SQL-WIDTH 100
+  COLUMN-LABEL "Ciudad"
+  ORDER 50
+
+ADD FIELD "CP" OF "Empresa" AS integer 
+  FORMAT "->,>>>,>>9"
+  INITIAL "0"
+  LABEL "Código postal"
+  POSITION 7
+  SQL-WIDTH 4
+  COLUMN-LABEL "C. P."
+  ORDER 60
+
+ADD FIELD "Stat" OF "Empresa" AS integer 
+  FORMAT "->,>>>,>>9"
+  INITIAL "0"
+  LABEL "Estatus"
+  POSITION 8
+  SQL-WIDTH 4
+  COLUMN-LABEL "Estatus"
+  ORDER 70
+
+ADD FIELD "Telefono" OF "Empresa" AS character 
+  FORMAT "X(15)"
+  INITIAL ""
+  LABEL "Teléfono"
+  POSITION 9
+  SQL-WIDTH 30
+  COLUMN-LABEL "Teléfono"
+  ORDER 80
+
+ADD FIELD "RFC" OF "Empresa" AS character 
+  FORMAT "X(15)"
+  INITIAL ""
+  LABEL "RFC"
+  POSITION 10
+  SQL-WIDTH 30
+  COLUMN-LABEL "RFC"
+  ORDER 90
+
+ADD INDEX "IdxEmpresa" ON "Empresa" 
+  AREA "CONFIG"
+  UNIQUE
+  PRIMARY
+  DESCRIPTION "Indice empresa"
+  INDEX-FIELD "IdEmpresa" ASCENDING 
+
+ADD TABLE "DetCorte"
+  AREA "VENTAS"
+  LABEL "Detalle de corte"
+  DUMP-NAME "detcorte"
+
+ADD FIELD "IdCorte" OF "DetCorte" AS integer 
+  FORMAT "->,>>>,>>9"
+  INITIAL "0"
+  LABEL "IdCorte"
+  POSITION 2
+  SQL-WIDTH 4
+  COLUMN-LABEL "IdCorte"
+  ORDER 10
+
+ADD FIELD "IdArticulo" OF "DetCorte" AS integer 
+  FORMAT "->,>>>,>>9"
+  INITIAL "0"
+  LABEL "IdArticulo"
+  POSITION 3
+  SQL-WIDTH 4
+  COLUMN-LABEL "IdArticulo"
+  ORDER 20
+
+ADD FIELD "TotalVta" OF "DetCorte" AS decimal 
+  FORMAT "->,>>>,>>9.99"
+  INITIAL "0"
+  LABEL "Total de Venta"
+  POSITION 4
+  SQL-WIDTH 17
+  DECIMALS 2
+  ORDER 30
+
+ADD FIELD "IdCategoria" OF "DetCorte" AS integer 
+  FORMAT "->,>>>,>>9"
+  INITIAL "0"
+  LABEL "Categoría"
+  POSITION 5
+  SQL-WIDTH 4
+  COLUMN-LABEL "Categoría"
+  ORDER 40
+
+ADD FIELD "Referencia" OF "DetCorte" AS character 
+  FORMAT "X(50)"
+  INITIAL ""
+  LABEL "Referencia"
+  POSITION 6
+  SQL-WIDTH 100
+  COLUMN-LABEL "Referencia"
+  ORDER 50
+
+ADD TABLE "TmpTic"
+  AREA "VENTAS"
+  LABEL "Temporal Ticket"
+  DUMP-NAME "tmptic"
+
+ADD FIELD "IdTicket" OF "TmpTic" AS integer 
+  FORMAT "->,>>>,>>9"
+  INITIAL "0"
+  LABEL "IdTicket"
+  POSITION 2
+  SQL-WIDTH 4
+  COLUMN-LABEL "IdTicket"
+  ORDER 10
+
+ADD FIELD "folioTicket" OF "TmpTic" AS integer 
+  FORMAT "->,>>>,>>9"
+  INITIAL "0"
+  LABEL "FolioTicket"
+  POSITION 3
+  SQL-WIDTH 4
+  COLUMN-LABEL "FolioTicket"
+  ORDER 20
+
+ADD FIELD "Fecha" OF "TmpTic" AS date 
+  FORMAT "99/99/99"
+  INITIAL ?
+  LABEL "Fecha"
+  POSITION 4
+  SQL-WIDTH 4
+  COLUMN-LABEL "Fecha"
+  ORDER 30
+
+ADD FIELD "Hora" OF "TmpTic" AS character 
+  FORMAT "X(8)"
+  INITIAL ""
+  LABEL "Hora"
+  POSITION 5
+  SQL-WIDTH 16
+  COLUMN-LABEL "Hora"
+  ORDER 40
+
+ADD FIELD "IdCliente" OF "TmpTic" AS integer 
+  FORMAT "->,>>>,>>9"
+  INITIAL "0"
+  LABEL "IdCliente"
+  POSITION 6
+  SQL-WIDTH 4
+  COLUMN-LABEL "IdCliente"
+  ORDER 50
+
+ADD FIELD "IVA" OF "TmpTic" AS decimal 
+  FORMAT "->>,>>9.99"
+  INITIAL "0"
+  LABEL "IVA"
+  POSITION 7
+  SQL-WIDTH 17
+  COLUMN-LABEL "IVA"
+  DECIMALS 2
+  ORDER 60
+
+ADD FIELD "Total" OF "TmpTic" AS decimal 
+  FORMAT "->,>>>,>>9.99"
+  INITIAL "0"
+  LABEL "Total"
+  POSITION 8
+  SQL-WIDTH 17
+  COLUMN-LABEL "Total"
+  DECIMALS 2
+  ORDER 70
+
+ADD FIELD "Stat" OF "TmpTic" AS integer 
+  FORMAT "->,>>>,>>9"
+  INITIAL "0"
+  LABEL "Stat"
+  POSITION 9
+  SQL-WIDTH 4
+  COLUMN-LABEL "Stat"
+  ORDER 80
+
+ADD FIELD "Copia" OF "TmpTic" AS integer 
+  FORMAT "->,>>>,>>9"
+  INITIAL "0"
+  LABEL "Copia"
+  POSITION 10
+  SQL-WIDTH 4
+  COLUMN-LABEL "Copia"
+  ORDER 90
+
+ADD FIELD "IdEmple" OF "TmpTic" AS integer 
+  FORMAT "->,>>>,>>9"
+  INITIAL "0"
+  LABEL "IdEmpleado"
+  POSITION 11
+  SQL-WIDTH 4
+  COLUMN-LABEL "IdEmpleado"
+  ORDER 100
+
+ADD FIELD "IdCajon" OF "TmpTic" AS integer 
+  FORMAT "->,>>>,>>9"
+  INITIAL "0"
+  LABEL "IdCajon"
+  POSITION 12
+  SQL-WIDTH 4
+  COLUMN-LABEL "IdCajon"
+  ORDER 110
+
+ADD FIELD "Efectivo" OF "TmpTic" AS decimal 
+  FORMAT "->,>>>,>>9.99"
+  INITIAL "0"
+  LABEL "Efectivo"
+  POSITION 13
+  SQL-WIDTH 17
+  COLUMN-LABEL "Efectivo"
+  DECIMALS 2
+  ORDER 120
+
+ADD FIELD "Pago" OF "TmpTic" AS decimal 
+  FORMAT "->>,>>9.99"
+  INITIAL "0"
+  LABEL "Pago"
+  POSITION 14
+  SQL-WIDTH 17
+  COLUMN-LABEL "Pago"
+  DECIMALS 2
+  ORDER 130
+
+ADD FIELD "Credito" OF "TmpTic" AS integer 
+  FORMAT "->,>>>,>>9"
+  INITIAL "0"
+  LABEL "credito"
+  POSITION 15
+  SQL-WIDTH 4
+  COLUMN-LABEL "credito"
+  ORDER 140
+
+ADD FIELD "IdEmpresa" OF "TmpTic" AS integer 
+  FORMAT "->,>>>,>>9"
+  INITIAL "0"
+  LABEL "Id Empresa"
+  POSITION 16
+  SQL-WIDTH 4
+  COLUMN-LABEL "IdEmpresa"
+  ORDER 150
+
+ADD FIELD "NomCli" OF "TmpTic" AS character 
+  FORMAT "X(30)"
+  INITIAL ""
+  LABEL "Cliente"
+  POSITION 17
+  SQL-WIDTH 60
+  COLUMN-LABEL "Cliente"
+  ORDER 160
+
+ADD FIELD "AntTot" OF "TmpTic" AS decimal 
+  FORMAT "->,>>>,>>9.99"
+  INITIAL "0"
+  LABEL "AntTot"
+  POSITION 18
+  SQL-WIDTH 17
+  COLUMN-LABEL "AntTot"
+  DECIMALS 2
+  ORDER 170
+
+ADD FIELD "NomEmp" OF "TmpTic" AS character 
+  FORMAT "X(30)"
+  INITIAL ""
+  LABEL "Empleado"
+  POSITION 19
+  SQL-WIDTH 60
+  COLUMN-LABEL "Empleado"
+  ORDER 180
+
+ADD FIELD "modif" OF "TmpTic" AS integer 
+  FORMAT "->,>>>,>>9"
+  INITIAL "0"
+  LABEL "Modificado"
+  POSITION 20
+  SQL-WIDTH 4
+  COLUMN-LABEL "Modificado"
+  ORDER 190
+
+ADD TABLE "TmpDetTic"
+  AREA "VENTAS"
+  LABEL "Temporal detalles"
+  DUMP-NAME "tmpdetti"
+
+ADD FIELD "IdTicket" OF "TmpDetTic" AS integer 
+  FORMAT "->,>>>,>>9"
+  INITIAL "0"
+  LABEL "IdTicket"
+  POSITION 2
+  SQL-WIDTH 4
+  COLUMN-LABEL "IdTicket"
+  ORDER 10
+
+ADD FIELD "IdArticulo" OF "TmpDetTic" AS integer 
+  FORMAT "->,>>>,>>9"
+  INITIAL "0"
+  LABEL "IdArticulo"
+  POSITION 3
+  SQL-WIDTH 4
+  COLUMN-LABEL "IdArticulo"
+  ORDER 20
+
+ADD FIELD "IdLote" OF "TmpDetTic" AS integer 
+  FORMAT "->,>>>,>>9"
+  INITIAL "0"
+  LABEL "IdLote"
+  POSITION 4
+  SQL-WIDTH 4
+  COLUMN-LABEL "IdLote"
+  ORDER 30
+
+ADD FIELD "Cantidad" OF "TmpDetTic" AS decimal 
+  FORMAT "->,>>>,>>9.999"
+  INITIAL "0"
+  LABEL "Cantidad"
+  POSITION 5
+  SQL-WIDTH 18
+  COLUMN-LABEL "Cantidad"
+  DECIMALS 3
+  ORDER 40
+
+ADD FIELD "Precio" OF "TmpDetTic" AS decimal 
+  FORMAT "->>,>>9.99"
+  INITIAL "0"
+  LABEL "Precio"
+  POSITION 6
+  SQL-WIDTH 17
+  COLUMN-LABEL "Precio"
+  DECIMALS 2
+  ORDER 50
+
+ADD FIELD "BTCJ" OF "TmpDetTic" AS decimal 
+  FORMAT "->,>>>,>>9.99"
+  INITIAL "0"
+  LABEL "Bt/Cj"
+  POSITION 7
+  SQL-WIDTH 17
+  COLUMN-LABEL "Bt/Cj"
+  DECIMALS 2
+  ORDER 60
+
+ADD FIELD "Tara" OF "TmpDetTic" AS decimal 
+  FORMAT "->>,>>9.99"
+  INITIAL "0"
+  LABEL "Tara"
+  POSITION 8
+  SQL-WIDTH 17
+  COLUMN-LABEL "Tara"
+  DECIMALS 2
+  ORDER 70
+
+ADD FIELD "Arti" OF "TmpDetTic" AS character 
+  FORMAT "X(50)"
+  INITIAL ""
+  LABEL "Articulo"
+  POSITION 9
+  SQL-WIDTH 100
+  COLUMN-LABEL "Articulo"
+  ORDER 80
+
+ADD FIELD "OrdenL" OF "TmpDetTic" AS integer 
+  FORMAT "->,>>>,>>9"
+  INITIAL "0"
+  LABEL "Orden"
+  POSITION 10
+  SQL-WIDTH 4
+  COLUMN-LABEL "Orden"
+  ORDER 90
+
+ADD TABLE "Configura"
+  AREA "CONFIG"
+  LABEL "Configura"
+  DUMP-NAME "configur"
+
+ADD FIELD "IdConfig" OF "Configura" AS integer 
+  FORMAT "->,>>>,>>9"
+  INITIAL "0"
+  LABEL "Id Config"
+  POSITION 2
+  SQL-WIDTH 4
+  COLUMN-LABEL "Id Config"
+  ORDER 10
+
+ADD FIELD "Nombre" OF "Configura" AS character 
+  FORMAT "X(30)"
+  INITIAL ""
+  LABEL "Nomnbre"
+  POSITION 3
+  SQL-WIDTH 60
+  COLUMN-LABEL "Nombre"
+  ORDER 20
+
+ADD FIELD "CPUNom" OF "Configura" AS character 
+  FORMAT "X(100)"
+  INITIAL ""
+  LABEL "Equipo"
+  POSITION 4
+  SQL-WIDTH 200
+  COLUMN-LABEL "Equipo"
+  ORDER 30
+
+ADD FIELD "ParamChr" OF "Configura" AS character 
+  FORMAT "X(100)"
+  INITIAL ""
+  LABEL "ParamChr"
+  POSITION 5
+  SQL-WIDTH 200
+  COLUMN-LABEL "ParamChr"
+  ORDER 40
+
+ADD FIELD "ParamInt" OF "Configura" AS integer 
+  FORMAT "->,>>>,>>9"
+  INITIAL "0"
+  LABEL "ParamInt"
+  POSITION 6
+  SQL-WIDTH 4
+  COLUMN-LABEL "ParamInt"
+  ORDER 50
+
+ADD FIELD "ParamDec" OF "Configura" AS decimal 
+  DESCRIPTION "
+"
+  FORMAT "->,>>>,>>9.9999"
+  INITIAL "0"
+  LABEL "ParamDec"
+  POSITION 7
+  SQL-WIDTH 19
+  COLUMN-LABEL "ParamDec"
+  DECIMALS 4
+  ORDER 60
+
+ADD FIELD "ParamFc" OF "Configura" AS date 
+  FORMAT "99/99/99"
+  INITIAL ?
+  LABEL "ParamFc"
+  POSITION 8
+  SQL-WIDTH 4
+  COLUMN-LABEL "ParamFc"
+  ORDER 70
+
+ADD INDEX "IdxConfig" ON "Configura" 
+  AREA "CONFIG"
+  UNIQUE
+  PRIMARY
+  INDEX-FIELD "IdConfig" ASCENDING 
+
+ADD TABLE "LstSurtir"
+  AREA "COMPRAS"
+  LABEL "Lista Surtir"
+  DUMP-NAME "lstsurti"
+
+ADD FIELD "IdLstSurtir" OF "LstSurtir" AS integer 
+  FORMAT "->,>>>,>>9"
+  INITIAL "0"
+  LABEL "Identificador"
+  POSITION 2
+  SQL-WIDTH 4
+  COLUMN-LABEL "ID"
+  ORDER 10
+
+ADD FIELD "Fecha" OF "LstSurtir" AS date 
+  FORMAT "99/99/99"
+  INITIAL ?
+  LABEL "Fecha"
+  POSITION 3
+  SQL-WIDTH 4
+  COLUMN-LABEL "Fecha"
+  ORDER 20
+
+ADD FIELD "IdArticulo" OF "LstSurtir" AS integer 
+  FORMAT "->,>>>,>>9"
+  INITIAL "0"
+  LABEL "IdArticulo"
+  POSITION 4
+  SQL-WIDTH 4
+  COLUMN-LABEL "IdArticulo"
+  ORDER 30
+
+ADD FIELD "Cantidad" OF "LstSurtir" AS decimal 
+  FORMAT "->,>>>>,>>9.99"
+  INITIAL "0"
+  LABEL "Cantidad"
+  POSITION 5
+  SQL-WIDTH 17
+  COLUMN-LABEL "Cantidad"
+  DECIMALS 2
+  ORDER 40
+
+.
+PSC
+cpstream=ISO8859-1
+.
+0000041354

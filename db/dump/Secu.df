@@ -1,0 +1,268 @@
+ADD TABLE "CatModulos"
+  AREA "CONFIG"
+  LABEL "Catalago de Modulos"
+  DUMP-NAME "catmodul"
+
+ADD FIELD "IdModulo" OF "CatModulos" AS integer 
+  FORMAT "->,>>>,>>9"
+  INITIAL "0"
+  LABEL "Id de Modulo"
+  POSITION 2
+  SQL-WIDTH 4
+  COLUMN-LABEL "Id Modulo"
+  ORDER 10
+
+ADD FIELD "Nombre" OF "CatModulos" AS character 
+  FORMAT "X(20)"
+  INITIAL ""
+  LABEL "Nombre"
+  POSITION 3
+  SQL-WIDTH 40
+  COLUMN-LABEL "Nombre"
+  ORDER 20
+
+ADD INDEX "IdxModulo" ON "CatModulos" 
+  AREA "CONFIG"
+  UNIQUE
+  PRIMARY
+  DESCRIPTION "Indice Modulo"
+  INDEX-FIELD "IdModulo" ASCENDING 
+
+ADD TABLE "CatVentanas"
+  AREA "CONFIG"
+  LABEL "Catalago de ventanas"
+  DUMP-NAME "catventa"
+
+ADD FIELD "IdVentana" OF "CatVentanas" AS integer 
+  FORMAT "->,>>>,>>9"
+  INITIAL "0"
+  LABEL "Id de Venatana"
+  POSITION 2
+  SQL-WIDTH 4
+  COLUMN-LABEL "Id Ventana"
+  ORDER 10
+
+ADD FIELD "IdModulo" OF "CatVentanas" AS integer 
+  FORMAT "->,>>>,>>9"
+  INITIAL "0"
+  LABEL "Id de Modulo"
+  POSITION 3
+  SQL-WIDTH 4
+  COLUMN-LABEL "Id Modulo"
+  ORDER 20
+
+ADD FIELD "Archivo" OF "CatVentanas" AS character 
+  FORMAT "X(50)"
+  INITIAL ""
+  LABEL "Archivo"
+  POSITION 4
+  SQL-WIDTH 100
+  COLUMN-LABEL "Archivo"
+  ORDER 30
+
+ADD FIELD "Nombre" OF "CatVentanas" AS character 
+  FORMAT "X(20)"
+  INITIAL ""
+  LABEL "Nombre"
+  POSITION 5
+  SQL-WIDTH 40
+  COLUMN-LABEL "Nombre"
+  ORDER 40
+
+ADD INDEX "IdxVentana" ON "CatVentanas" 
+  AREA "CONFIG"
+  UNIQUE
+  PRIMARY
+  DESCRIPTION "Indice Ventana"
+  INDEX-FIELD "IdVentana" ASCENDING 
+
+ADD TABLE "AccesoMod"
+  AREA "CONFIG"
+  LABEL "Acceso Modulos"
+  DUMP-NAME "accesomo"
+
+ADD FIELD "IdUsuario" OF "AccesoMod" AS integer 
+  FORMAT "->,>>>,>>9"
+  INITIAL "0"
+  LABEL "Id del Ususario"
+  POSITION 2
+  SQL-WIDTH 4
+  COLUMN-LABEL "Id Usuario"
+  ORDER 10
+
+ADD FIELD "IdModulo" OF "AccesoMod" AS integer 
+  FORMAT "->,>>>,>>9"
+  INITIAL "0"
+  LABEL "Id de Modulo"
+  POSITION 3
+  SQL-WIDTH 4
+  COLUMN-LABEL "Id Modulo"
+  ORDER 20
+
+ADD TABLE "AccesoVen"
+  AREA "CONFIG"
+  LABEL "Acceso a Ventana"
+  DUMP-NAME "accesove"
+
+ADD FIELD "IdUsuario" OF "AccesoVen" AS integer 
+  FORMAT "->,>>>,>>9"
+  INITIAL "0"
+  LABEL "Id del Ususario"
+  POSITION 2
+  SQL-WIDTH 4
+  COLUMN-LABEL "Id Usuario"
+  ORDER 10
+
+ADD FIELD "IdVentana" OF "AccesoVen" AS integer 
+  FORMAT "->,>>>,>>9"
+  INITIAL "0"
+  LABEL "Id de Venatana"
+  POSITION 3
+  SQL-WIDTH 4
+  COLUMN-LABEL "Id Ventana"
+  ORDER 20
+
+ADD TABLE "AuditUsu"
+  AREA "CONFIG"
+  LABEL "AuditUsu"
+  DUMP-NAME "auditusu"
+
+ADD FIELD "IdAuditU" OF "AuditUsu" AS integer 
+  FORMAT "->,>>>,>>9"
+  INITIAL "0"
+  LABEL "IdAuditU"
+  POSITION 2
+  SQL-WIDTH 4
+  COLUMN-LABEL "IdAuditU"
+  ORDER 10
+
+ADD FIELD "Fecha" OF "AuditUsu" AS date 
+  FORMAT "99/99/99"
+  INITIAL ?
+  LABEL "Fecha"
+  POSITION 3
+  SQL-WIDTH 4
+  COLUMN-LABEL "Fecha"
+  ORDER 20
+
+ADD FIELD "Hora" OF "AuditUsu" AS character 
+  FORMAT "X(8)"
+  INITIAL ""
+  LABEL "Hora"
+  POSITION 4
+  SQL-WIDTH 16
+  COLUMN-LABEL "Hora"
+  ORDER 30
+
+ADD FIELD "IdUsuario" OF "AuditUsu" AS integer 
+  FORMAT "->,>>>,>>9"
+  INITIAL "0"
+  LABEL "Id del Ususario"
+  POSITION 5
+  SQL-WIDTH 4
+  COLUMN-LABEL "Id Usuario"
+  ORDER 40
+
+ADD FIELD "Accion" OF "AuditUsu" AS character 
+  FORMAT "X(50)"
+  INITIAL ""
+  LABEL "Accion"
+  POSITION 6
+  SQL-WIDTH 100
+  COLUMN-LABEL "Accion"
+  ORDER 50
+
+ADD FIELD "IdEmp" OF "AuditUsu" AS integer 
+  FORMAT "->,>>>,>>9"
+  INITIAL "0"
+  LABEL "Empresa"
+  POSITION 7
+  SQL-WIDTH 4
+  COLUMN-LABEL "Emp"
+  ORDER 60
+
+ADD FIELD "Referencia" OF "AuditUsu" AS character 
+  FORMAT "X(20)"
+  INITIAL ""
+  LABEL "Referencia"
+  POSITION 8
+  SQL-WIDTH 40
+  COLUMN-LABEL "Referencia"
+  ORDER 70
+
+ADD INDEX "IdxAuditU" ON "AuditUsu" 
+  AREA "CONFIG"
+  UNIQUE
+  PRIMARY
+  INDEX-FIELD "IdAuditU" ASCENDING 
+
+ADD TABLE "Auditaplic"
+  AREA "CONFIG"
+  LABEL "AuditAplic"
+  DUMP-NAME "auditapl"
+
+ADD FIELD "IdAuditA" OF "Auditaplic" AS integer 
+  FORMAT "->,>>>,>>9"
+  INITIAL "0"
+  LABEL "IdAuditA"
+  POSITION 2
+  SQL-WIDTH 4
+  COLUMN-LABEL "IdAuditA"
+  ORDER 10
+
+ADD FIELD "Fecha" OF "Auditaplic" AS date 
+  FORMAT "99/99/99"
+  INITIAL ?
+  LABEL "Fecha"
+  POSITION 3
+  SQL-WIDTH 4
+  COLUMN-LABEL "Fecha"
+  ORDER 20
+
+ADD FIELD "Hora" OF "Auditaplic" AS character 
+  FORMAT "X(8)"
+  INITIAL ""
+  LABEL "Hora"
+  POSITION 4
+  SQL-WIDTH 16
+  COLUMN-LABEL "Hora"
+  ORDER 30
+
+ADD FIELD "Accion" OF "Auditaplic" AS character 
+  FORMAT "X(50)"
+  INITIAL ""
+  LABEL "Accion"
+  POSITION 5
+  SQL-WIDTH 100
+  COLUMN-LABEL "Accion"
+  ORDER 40
+
+ADD FIELD "IdUsuario" OF "Auditaplic" AS integer 
+  FORMAT "->,>>>,>>9"
+  INITIAL "0"
+  LABEL "Id del Ususario"
+  POSITION 6
+  SQL-WIDTH 4
+  COLUMN-LABEL "Id Usuario"
+  ORDER 50
+
+ADD FIELD "IdEmp" OF "Auditaplic" AS integer 
+  FORMAT "->,>>>,>>9"
+  INITIAL "0"
+  LABEL "Empresa"
+  POSITION 7
+  SQL-WIDTH 4
+  COLUMN-LABEL "Emp"
+  ORDER 60
+
+ADD INDEX "IdxAuditA" ON "Auditaplic" 
+  AREA "CONFIG"
+  UNIQUE
+  PRIMARY
+  INDEX-FIELD "IdAuditA" ASCENDING 
+
+.
+PSC
+cpstream=ISO8859-1
+.
+0000005128

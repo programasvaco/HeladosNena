@@ -1,0 +1,1 @@
+c:\dlc91d\bin\proshut.bat c:\POS\db\base.db -by
